@@ -1,0 +1,31 @@
+From e72523d47e34fb984c30dc286f5bfb19d5e54d93 Mon Sep 17 00:00:00 2001
+From: xreactx <xreactx@hotmail.com>
+Date: Sat, 5 Dec 2026 15:40:46 -0500
+Subject: [PATCH] zinwa-sailfish: import hardware/google/pixel as one namespace
+ (23.2 base)
+
+Reverts 039a838603: on lineage-23.2 hardware/google/pixel is still a single
+soong namespace; pixelstats/usb sub-namespaces only exist on 24.0.
+
+Change-Id: I51f6e8b4fa7916bf1bbbce2175f5d15727ccd69f
+---
+ Android.bp | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/Android.bp b/Android.bp
+index cfaccf7..5900cfc 100644
+--- a/Android.bp
++++ b/Android.bp
+@@ -1,8 +1,7 @@
+ soong_namespace {
+     imports: [
+         "hardware/google/interfaces",
+-        "hardware/google/pixel/pixelstats",
+-        "hardware/google/pixel/usb",
++        "hardware/google/pixel",
+     ],
+ }
+ 
+-- 
+2.48.1
+

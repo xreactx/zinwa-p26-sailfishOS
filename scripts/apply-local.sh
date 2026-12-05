@@ -20,4 +20,11 @@ grep -q '"P26")' $F || sed -i '/^case "\$DEVICE" in$/a\
             -e '"'"'s block/by-name/userdata sdcPLACEHOLDER '"'"' \\\
             "$@"\
         ;;' $F
+# 3. Per-project patches: patches/<project path>/*.patch, applied with git am-style 3-way apply, skipped if present.
+for d in $(cd $P/patches && find . -name '*.patch' -printf '%h\n' | sort -u); do
+	for f in $P/patches/$d/*.patch; do
+		if git -C $S/$d apply --reverse --check "$f" 2>/dev/null; then echo "already applied: $d/$(basename $f)"
+		else git -C $S/$d apply --3way "$f" && echo "applied: $d/$(basename $f)"; fi
+	done
+done
 echo "local changes applied"
