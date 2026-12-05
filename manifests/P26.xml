@@ -11,6 +11,11 @@
   <remove-project name="sailfishos/droidmedia" />
   <project path="external/droidmedia" name="sailfishos/droidmedia" revision="android16-qpr2" />
 
+  <!-- libui_compat_layer (required by hybris-boot's hybris-hal target) lives in libhybris compat/ui.
+       hybris-23.2's manifest doesn't carry libhybris; pin the commit mer-hybris/libhybris uses as its submodule.
+       scripts/apply-local.sh adds a top-level Android.mk so only compat/ui is read by the build. -->
+  <project path="external/libhybris" name="sailfishos-mirror/libhybris" revision="02f9f62678ba2902d5fc0a180e0526525cca0a3b" />
+
   <project path="device/xelex/P26" name="LineageOS/android_device_xelex_P26" revision="lineage-24.0" />
   <project path="device/xelex/mt6789-common" name="LineageOS/android_device_xelex_mt6789-common" revision="lineage-24.0" />
   <project path="device/xelex/Q25" name="LineageOS/android_device_xelex_Q25" revision="lineage-23.2" />
