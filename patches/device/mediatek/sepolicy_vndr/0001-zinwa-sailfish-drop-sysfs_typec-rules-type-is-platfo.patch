@@ -1,0 +1,48 @@
+From ee0a04c361b9fe90f85bace57c840a0ce4377fb4 Mon Sep 17 00:00:00 2001
+From: xreactx <xreactx@hotmail.com>
+Date: Sat, 5 Dec 2026 23:43:39 +0000
+Subject: [PATCH] zinwa-sailfish: drop sysfs_typec rules (type is
+ platform-private on Android 16)
+
+Change-Id: Ib0afd16938b90f2facf2994924116daf35bf9955
+---
+ base/vendor/init.te        | 9 ++++++---
+ base/vendor/mtk_hal_usb.te | 5 +++--
+ 2 files changed, 9 insertions(+), 5 deletions(-)
+
+diff --git a/base/vendor/init.te b/base/vendor/init.te
+index fb5e133..68dab11 100644
+--- a/base/vendor/init.te
++++ b/base/vendor/init.te
+@@ -189,6 +189,9 @@ allow init {
+ 
+ # Allow init to signal usb init is done
+ allow init sysfs_usb_nonplat:file rw_file_perms;
+-allow init sysfs_typec:dir search;
+-allow init sysfs_typec:lnk_file read;
+-allow init sysfs_typec:file setattr;
++# zinwa-sailfish: sysfs_typec is private to the platform on Android 16 (public from LineageOS 24.0)
++# allow init sysfs_typec:dir search;
++# zinwa-sailfish: sysfs_typec is private to the platform on Android 16 (public from LineageOS 24.0)
++# allow init sysfs_typec:lnk_file read;
++# zinwa-sailfish: sysfs_typec is private to the platform on Android 16 (public from LineageOS 24.0)
++# allow init sysfs_typec:file setattr;
+diff --git a/base/vendor/mtk_hal_usb.te b/base/vendor/mtk_hal_usb.te
+index 4a875a9..f9716b8 100644
+--- a/base/vendor/mtk_hal_usb.te
++++ b/base/vendor/mtk_hal_usb.te
+@@ -9,8 +9,9 @@ init_daemon_domain(mtk_hal_usb)
+ hal_server_domain(mtk_hal_usb, hal_usb)
+ hal_server_domain(mtk_hal_usb, hal_usb_gadget)
+ 
+-r_dir_file(mtk_hal_usb, sysfs_typec)
+-allow mtk_hal_usb sysfs_typec:file w_file_perms;
++# zinwa-sailfish: sysfs_typec is private to the platform on Android 16 (public from LineageOS 24.0)
++# r_dir_file(mtk_hal_usb, sysfs_typec)
++# allow mtk_hal_usb sysfs_typec:file w_file_perms;
+ r_dir_file(mtk_hal_usb, sysfs_udc)
+ r_dir_file(mtk_hal_usb, sysfs_usb_nonplat)
+ allow mtk_hal_usb sysfs_usb_nonplat:file w_file_perms;
+-- 
+2.40.1
+
