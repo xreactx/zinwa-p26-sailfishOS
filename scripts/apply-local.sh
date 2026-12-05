@@ -23,8 +23,10 @@ rm -f $T
 
 # 2b. libhybris (in hybris/: Android 16 rejects Android.mk under external/): build only compat/ui (libui_compat_layer). A top-level Android.mk stops the build from
 #     reading the other compat dirs (camera/media/surface_flinger), which target older Android APIs.
-[ -d $S/hybris/libhybris/compat/ui ] && printf '%s\n' '# zinwa-sailfish: only libui_compat_layer is needed (see scripts/apply-local.sh)' \
-	'include $(call my-dir)/compat/ui/Android.mk' > $S/hybris/libhybris/Android.mk
+#     hybris-boot's hybris-hal needs libui_compat_layer (compat/ui) and libhwc2_compat_layer (compat/hwc2).
+[ -d $S/hybris/libhybris/compat/ui ] && printf '%s\n' '# zinwa-sailfish: only the compat layers hybris-hal needs (see scripts/apply-local.sh)' \
+	'ZINWA_LIBHYBRIS := $(call my-dir)' \
+	'include $(ZINWA_LIBHYBRIS)/compat/ui/Android.mk' 'include $(ZINWA_LIBHYBRIS)/compat/hwc2/Android.mk' > $S/hybris/libhybris/Android.mk
 
 # 3. Per-project patches: patches/<project path>/*.patch, applied with git am-style 3-way apply, skipped if present.
 for d in $(cd $P/patches && find . -name '*.patch' -printf '%h\n' | sort -u); do
