@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Local manifest for Sailfish OS on Zinwa P26 (xelex/P26), on mer-hybris hybris-23.2.
+     Device and common trees exist only on lineage-24.0 upstream; they will be backported
+     to 23.2 in forks. Kernel, hardware/mediatek and sepolicy_vndr have lineage-23.2. -->
+<manifest>
+  <remote name="muppets" fetch="https://github.com/TheMuppets" />
+
+  <project path="device/xelex/P26" name="LineageOS/android_device_xelex_P26" revision="lineage-24.0" />
+  <project path="device/xelex/mt6789-common" name="LineageOS/android_device_xelex_mt6789-common" revision="lineage-24.0" />
+  <project path="device/xelex/Q25" name="LineageOS/android_device_xelex_Q25" revision="lineage-23.2" />
+  <project path="kernel/xelex/mt6789" name="LineageOS/android_kernel_xelex_mt6789" revision="lineage-23.2" />
+  <project path="device/mediatek/sepolicy_vndr" name="LineageOS/android_device_mediatek_sepolicy_vndr" revision="lineage-23.2" />
+  <project path="hardware/mediatek" name="LineageOS/android_hardware_mediatek" revision="lineage-23.2" />
+
+  <project path="vendor/xelex/P26" name="proprietary_vendor_xelex_P26" remote="muppets" revision="lineage-24.0" />
+  <project path="vendor/xelex/mt6789-common" name="proprietary_vendor_xelex_mt6789-common" remote="muppets" revision="lineage-24.0" />
+</manifest>
