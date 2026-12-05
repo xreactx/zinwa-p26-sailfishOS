@@ -1,0 +1,4 @@
+# Lets xreactx enter the Sailfish Platform SDK chroot without a password.
+# sdk-chroot re-execs itself via "sudo SSH_AGENT_PID=... SSH_AUTH_SOCK=... $0", hence SETENV.
+# Install: sudo visudo -cf ~/zinwa-sailfish/scripts/sudoers-sfossdk && sudo install -m 0440 -o root -g root ~/zinwa-sailfish/scripts/sudoers-sfossdk /etc/sudoers.d/sfossdk
+xreactx ALL=(root) NOPASSWD:SETENV: /srv/sailfishos/sdks/sfossdk/sdk-chroot

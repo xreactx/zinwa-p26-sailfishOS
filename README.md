@@ -59,3 +59,12 @@ Stock GKI lacks many options Sailfish needs (DEVTMPFS, SYSVIPC, FHANDLE, PID_NS,
 `kernel/sailfish.config` adds them; it goes last in `TARGET_KERNEL_CONFIG`.
 mer_verify_kernel_config: 23 errors / 54 warnings before, **0 errors** after (remaining warnings are NFS/CIFS/etc.
 deliberately skipped). Checked with a host-gcc olddefconfig; re-verify against the real clang build's .config.
+
+## Local changes and build
+
+- `scripts/apply-local.sh` applies our changes to the synced tree (kernel fragment into the P26 kernel config;
+  P26 entry in hybris-boot `fixup-mountpoints`). Run after `repo sync` and `hybris-patches/apply-patches.sh --mb`.
+- **BLOCKER before flashing:** the P26 `fixup-mountpoints` entry maps `userdata` to a placeholder
+  (`sdcPLACEHOLDER`). Get the real map with `adb shell ls -l /dev/block/by-name/` on a P26 and fill it in.
+- Heavy jobs run via `scripts/run-guarded.sh NAME CORES CMD` (thermal guard `scripts/guard.sh`, pause 85 C /
+  resume 75 C, requires the 3.5 GHz CPU cap).

@@ -6,7 +6,7 @@ set -e
 [ "$(id -u)" = 0 ] || { echo "run with sudo"; exit 1; }
 DL=/home/xreactx/zinwa-sailfish/sdk-dl
 LOG=/home/xreactx/zinwa-sailfish/logs
-GUARD=/home/xreactx/hakios-6t-port/logs/guard/guard.sh
+GUARD=/home/xreactx/zinwa-sailfish/scripts/guard.sh
 ROOT=/srv/sailfishos
 
 for f in /sys/devices/system/cpu/cpu*/cpufreq/scaling_max_freq; do echo 3500000 > $f; done
