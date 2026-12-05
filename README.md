@@ -70,6 +70,14 @@ repo sync -c -j8 --no-tags --no-clone-bundle --optimized-fetch --force-sync
 ```
 
 Needs `git-lfs` installed first (`git lfs install`), or the chromium-webview prebuilts fail to check out.
+Then fetch every LFS file (the P26 radio images in vendor/xelex/P26 are LFS; without this the build fails with
+`dpm.img SHA1 mismatch`):
+
+```
+repo forall -j8 -c 'if [ -n "$(git lfs ls-files | head -1)" ]; then git lfs install --local; git lfs pull; fi'
+```
+
+(external/rust/android-crates-io fails to pull: googlesource does not serve LFS. It's one test tarball and can be ignored.)
 About 110 GB. Then `hybris-patches/apply-patches.sh --mb` and `scripts/apply-local.sh`.
 
 ## Local changes and build
