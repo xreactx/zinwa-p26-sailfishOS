@@ -1,9 +1,10 @@
 #!/bin/bash
-# run-guarded.sh NAME CORES CMD...  - run CMD detached on CORES (e.g. 0,1) under the thermal guard.
+# run-guarded.sh NAME CORES CMD...  - run CMD detached on one core (CORES must be a single CPU, e.g. 0) under the thermal guard.
 # Writes logs/NAME.{log,pid,guard}. Aborts the job if the guard is not alive after launch.
 set -e
 name=$1 cores=$2; shift 2
 L=$HOME/zinwa-sailfish/logs; G=$HOME/zinwa-sailfish/scripts/guard.sh
+case $cores in *[!0-9]*|'') echo "one core only (got '$cores'): the machine froze on 2 cores"; exit 1;; esac
 mkdir -p $L; rm -f $L/$name.pid
 max=$(cat /sys/devices/system/cpu/cpu0/cpufreq/scaling_max_freq)
 [ "$max" -le 3500000 ] || { echo "CPU cap is $max, expected <= 3500000 (run setup-sdk.sh or set it)"; exit 1; }

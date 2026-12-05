@@ -64,7 +64,8 @@ deliberately skipped). Checked with a host-gcc olddefconfig; re-verify against t
 
 - `scripts/apply-local.sh` applies our changes to the synced tree (kernel fragment into the P26 kernel config;
   P26 entry in hybris-boot `fixup-mountpoints`). Run after `repo sync` and `hybris-patches/apply-patches.sh --mb`.
-- **BLOCKER before flashing:** the P26 `fixup-mountpoints` entry maps `userdata` to a placeholder
-  (`sdcPLACEHOLDER`). Get the real map with `adb shell ls -l /dev/block/by-name/` on a P26 and fill it in.
-- Heavy jobs run via `scripts/run-guarded.sh NAME CORES CMD` (thermal guard `scripts/guard.sh`, pause 85 C /
+- The P26 `fixup-mountpoints` entry is generated from `device/p26-by-name.txt`, the real partition map from
+  `adb shell ls -la /dev/block/by-name/` on a P26 (2026-12-05): all partitions are on UFS LUN `sdc`, e.g.
+  `userdata` -> `sdc60`, `super` -> `sdc59`, `boot_a` -> `sdc28`.
+- Heavy jobs run via `scripts/run-guarded.sh NAME CORE CMD` (one core only) (thermal guard `scripts/guard.sh`, pause 85 C /
   resume 75 C, requires the 3.5 GHz CPU cap).

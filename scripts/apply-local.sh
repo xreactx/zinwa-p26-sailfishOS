@@ -9,17 +9,18 @@ cp $P/kernel/sailfish.config $S/kernel/xelex/mt6789/arch/arm64/configs/sailfish.
 grep -q 'sailfish.config' $S/device/xelex/P26/BoardConfig.mk || \
 	printf '\n# Sailfish OS (zinwa-sailfish)\nTARGET_KERNEL_CONFIG += sailfish.config\n' >> $S/device/xelex/P26/BoardConfig.mk
 
-# 2. hybris-boot mount-point fixup for P26.
-#    PROVISIONAL: sdcPLACEHOLDER is not a real node. Replace with the real by-name -> sdXN map from
-#    `adb shell ls -l /dev/block/by-name/` on a P26 before flashing anything.
-F=$S/hybris/hybris-boot/fixup-mountpoints
-grep -q '"P26")' $F || sed -i '/^case "\$DEVICE" in$/a\
-    "P26")\
-        # PROVISIONAL (zinwa-sailfish): real numbers needed from a device before flashing.\
-        sed -i \\\
-            -e '"'"'s block/by-name/userdata sdcPLACEHOLDER '"'"' \\\
-            "$@"\
-        ;;' $F
+# 2. hybris-boot mount-point fixup for P26, generated from device/p26-by-name.txt
+#    (`adb shell ls -la /dev/block/by-name/` on a real P26, 2026-12-05). Replaces any older P26 entry.
+F=$S/hybris/hybris-boot/fixup-mountpoints; T=$(mktemp)
+sed -i '/^    "P26")$/,/^        ;;$/d' $F
+{ echo '    "P26")'
+  echo '        sed -i \'
+  while read -r name node; do echo "            -e 's block/by-name/$name $node ' \\"; done < $P/device/p26-by-name.txt
+  echo '            "$@"'
+  echo '        ;;'; } > $T
+sed -i '/^case "\$DEVICE" in$/r '"$T" $F
+rm -f $T
+
 # 3. Per-project patches: patches/<project path>/*.patch, applied with git am-style 3-way apply, skipped if present.
 for d in $(cd $P/patches && find . -name '*.patch' -printf '%h\n' | sort -u); do
 	for f in $P/patches/$d/*.patch; do
