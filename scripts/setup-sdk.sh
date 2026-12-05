@@ -4,9 +4,10 @@
 # Thermal-safe for this PC: caps CPUs at 3.5 GHz, extracts on core 0 under the guard (85/75 C).
 set -e
 [ "$(id -u)" = 0 ] || { echo "run with sudo"; exit 1; }
-DL=/home/xreactx/zinwa-sailfish/sdk-dl
-LOG=/home/xreactx/zinwa-sailfish/logs
-GUARD=/home/xreactx/zinwa-sailfish/scripts/guard.sh
+P=$(cd "$(dirname "$0")/.." && pwd)
+DL=$P/sdk-dl
+LOG=$P/logs
+GUARD=$P/scripts/guard.sh
 ROOT=/srv/sailfishos
 
 for f in /sys/devices/system/cpu/cpu*/cpufreq/scaling_max_freq; do echo 3500000 > $f; done

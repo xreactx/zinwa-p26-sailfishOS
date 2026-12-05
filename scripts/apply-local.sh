@@ -2,7 +2,7 @@
 # Apply zinwa-sailfish's local changes to the synced Android tree (idempotent). Run after every repo sync
 # and after hybris-patches/apply-patches.sh --mb.
 set -e
-P=$HOME/zinwa-sailfish; S=$P/src
+P=$(cd "$(dirname "$0")/.." && pwd); S=$P/src
 
 # 1. Sailfish kernel config fragment, appended last to the P26 kernel config list.
 cp $P/kernel/sailfish.config $S/kernel/xelex/mt6789/arch/arm64/configs/sailfish.config

@@ -3,7 +3,7 @@
 # Writes logs/NAME.{log,pid,guard}. Aborts the job if the guard is not alive after launch.
 set -e
 name=$1 cores=$2; shift 2
-L=$HOME/zinwa-sailfish/logs; G=$HOME/zinwa-sailfish/scripts/guard.sh
+P=$(cd "$(dirname "$0")/.." && pwd); L=$P/logs; G=$P/scripts/guard.sh
 case $cores in *[!0-9]*|'') echo "one core only (got '$cores'): the machine froze on 2 cores"; exit 1;; esac
 mkdir -p $L; rm -f $L/$name.pid
 max=$(cat /sys/devices/system/cpu/cpu0/cpufreq/scaling_max_freq)

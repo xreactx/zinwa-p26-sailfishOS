@@ -60,6 +60,18 @@ Stock GKI lacks many options Sailfish needs (DEVTMPFS, SYSVIPC, FHANDLE, PID_NS,
 mer_verify_kernel_config: 23 errors / 54 warnings before, **0 errors** after (remaining warnings are NFS/CIFS/etc.
 deliberately skipped). Checked with a host-gcc olddefconfig; re-verify against the real clang build's .config.
 
+## Getting the source
+
+```
+mkdir -p src && cd src
+repo init -u https://github.com/mer-hybris/android.git -b hybris-23.2 --depth=1 --no-clone-bundle
+mkdir -p .repo/local_manifests && cp ../manifests/P26.xml .repo/local_manifests/
+repo sync -c -j8 --no-tags --no-clone-bundle --optimized-fetch --force-sync
+```
+
+Needs `git-lfs` installed first (`git lfs install`), or the chromium-webview prebuilts fail to check out.
+About 110 GB. Then `hybris-patches/apply-patches.sh --mb` and `scripts/apply-local.sh`.
+
 ## Local changes and build
 
 - `scripts/apply-local.sh` applies our changes to the synced tree (kernel fragment into the P26 kernel config;
@@ -67,5 +79,6 @@ deliberately skipped). Checked with a host-gcc olddefconfig; re-verify against t
 - The P26 `fixup-mountpoints` entry is generated from `device/p26-by-name.txt`, the real partition map from
   `adb shell ls -la /dev/block/by-name/` on a P26 (2026-12-05): all partitions are on UFS LUN `sdc`, e.g.
   `userdata` -> `sdc60`, `super` -> `sdc59`, `boot_a` -> `sdc28`.
-- Heavy jobs run via `scripts/run-guarded.sh NAME CORE CMD` (one core only) (thermal guard `scripts/guard.sh`, pause 85 C /
+- On a machine with enough RAM (>= 32 GB): `scripts/build-hal.sh [JOBS]` (default 16).
+- On the overheating PC, heavy jobs run via `scripts/run-guarded.sh NAME CORE CMD` (one core only) (thermal guard `scripts/guard.sh`, pause 85 C /
   resume 75 C, requires the 3.5 GHz CPU cap).
