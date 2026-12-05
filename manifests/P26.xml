@@ -5,6 +5,11 @@
 <manifest>
   <remote name="muppets" fetch="https://github.com/TheMuppets" />
 
+  <!-- hybris-23.2 default.xml points droidmedia at a nonexistent "android15" branch;
+       23.2 is Android 16 QPR2, so use droidmedia's android16-qpr2. -->
+  <remove-project name="sailfishos/droidmedia" />
+  <project path="external/droidmedia" name="sailfishos/droidmedia" revision="android16-qpr2" />
+
   <project path="device/xelex/P26" name="LineageOS/android_device_xelex_P26" revision="lineage-24.0" />
   <project path="device/xelex/mt6789-common" name="LineageOS/android_device_xelex_mt6789-common" revision="lineage-24.0" />
   <project path="device/xelex/Q25" name="LineageOS/android_device_xelex_Q25" revision="lineage-23.2" />
