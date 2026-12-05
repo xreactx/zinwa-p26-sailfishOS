@@ -1,0 +1,6 @@
+# Large source checkouts and build output live outside this repo
+/src/
+/out/
+*.img
+*.zip
+logs/

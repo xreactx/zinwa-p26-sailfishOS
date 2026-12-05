@@ -1,0 +1,52 @@
+# Zinwa Sailfish
+
+A Sailfish OS port to the **Zinwa P26**: a BlackBerry Passport with a new mainboard, built by Zinwa Technologies.
+
+## Target hardware (from Zinwa's published specs)
+
+| Part        | Detail                                              |
+|-------------|-----------------------------------------------------|
+| SoC         | MediaTek Helio G99 (MT6789)                         |
+| RAM         | 12 GB LPDDR4X                                       |
+| Storage     | 256 GB UFS 2.1 (no microSD)                         |
+| Display     | 4.5" 1440x1440 (original Passport panel)            |
+| Keyboard    | Original Passport touch-sensitive physical keyboard |
+| Radio       | 4G LTE, VoLTE, dual SIM                             |
+| Cameras     | 50 MP rear, 8 MP front                              |
+| Battery     | 3900 mAh, 33 W USB-C charging                       |
+| Stock OS    | Android 14                                          |
+
+## Approach
+
+Standard Sailfish hardware-adaptation (HADK, https://hadk.sailfishos.org/):
+libhybris + droid-hal, built on the **official LineageOS support** for this device
+rather than on stock firmware.
+
+## Upstream sources (LineageOS, codename `P26`, vendor_short `xelex`)
+
+| Repo | Branches |
+|------|----------|
+| LineageOS/android_kernel_xelex_mt6789 (Linux 5.10, shared with Q25) | lineage-23.2, lineage-24.0 (only 2 commits apart) |
+| LineageOS/android_device_xelex_P26 | lineage-24.0 |
+| LineageOS/android_device_xelex_mt6789-common | lineage-24.0 |
+| LineageOS/android_device_xelex_Q25 (sister device, reference) | lineage-23.2, lineage-24.0 |
+| TheMuppets/proprietary_vendor_xelex_P26, _mt6789-common | lineage-24.0 |
+
+Device facts from lineage_wiki `_data/devices/P26.yml`: A/B device, `fastboot flashing unlock`,
+install method fastboot_nexus, recovery lives in `vendor_boot`, flash boot/dtbo/vbmeta before recovery.
+Boot menu: power off, hold Volume Up + Power.
+
+Note: that YAML lists a 720x720 3.5" LCD, 3000 mAh, LPDDR5 and microSD, which conflicts with Zinwa's
+spec sheet (1440x1440 4.5", 3900 mAh, LPDDR4X, no microSD). It looks copied from the Q25 entry;
+confirm against the device tree / hardware.
+
+## Plan
+
+- Android base: **hybris-23.2** (newest mer-hybris base; there is no hybris-24.0).
+- P26 + mt6789-common trees exist only on lineage-24.0, so they need backporting to 23.2,
+  using the Q25 lineage-23.2 tree as the reference. Kernel already has a 23.2 branch.
+- Kernel: run mer_verify_kernel_config against the mt6789 defconfig and add the Sailfish-required options.
+
+## Status
+
+Project started 2026-12-05. Nothing built yet.
