@@ -50,3 +50,12 @@ confirm against the device tree / hardware.
 ## Status
 
 Project started 2026-12-05. Nothing built yet.
+
+## Kernel config
+
+The P26 kernel is a GKI-style 5.10 build (`gki_defconfig mgk.config entry_level.config q30_v1_factory.config`,
+boot header v4, vendor_boot, modules built from source and listed in `device/xelex/P26/kernel/modules.load*`).
+Stock GKI lacks many options Sailfish needs (DEVTMPFS, SYSVIPC, FHANDLE, PID_NS, CGROUP_DEVICE...).
+`kernel/sailfish.config` adds them; it goes last in `TARGET_KERNEL_CONFIG`.
+mer_verify_kernel_config: 23 errors / 54 warnings before, **0 errors** after (remaining warnings are NFS/CIFS/etc.
+deliberately skipped). Checked with a host-gcc olddefconfig; re-verify against the real clang build's .config.
