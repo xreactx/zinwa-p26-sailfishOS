@@ -1,0 +1,40 @@
+From 9a9f37be44b628705b6a6d6a7a52b51cf0f397c6 Mon Sep 17 00:00:00 2001
+From: xreactx <xreactx@hotmail.com>
+Date: Sun, 6 Dec 2026 01:05:38 +0000
+Subject: [PATCH] helpers: build simg2img/img2simg with C++17 (Android 16
+ libbase needs std::optional)
+
+---
+ helpers/img2simg.mk | 2 +-
+ helpers/simg2img.mk | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/helpers/img2simg.mk b/helpers/img2simg.mk
+index 2f02249..68d727a 100644
+--- a/helpers/img2simg.mk
++++ b/helpers/img2simg.mk
+@@ -2,7 +2,7 @@
+ 
+ IMG2SIMG_SOURCES?= nosourcessupplied
+ 
+-CXXFLAGS+= -std=gnu++14
++CXXFLAGS+= -std=gnu++17
+ 
+ CPPFLAGS+= -Iinclude
+ CPPFLAGS+= -I../base/include -I../../libbase/include
+diff --git a/helpers/simg2img.mk b/helpers/simg2img.mk
+index 3d903dc..2a2c56a 100644
+--- a/helpers/simg2img.mk
++++ b/helpers/simg2img.mk
+@@ -2,7 +2,7 @@
+ 
+ SIMG2IMG_SOURCES?= nosourcessupplied
+ 
+-CXXFLAGS+= -std=gnu++14
++CXXFLAGS+= -std=gnu++17
+ 
+ CPPFLAGS+= -Iinclude
+ CPPFLAGS+= -I../base/include -I../../libbase/include
+-- 
+2.40.1
+
