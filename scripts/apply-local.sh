@@ -28,6 +28,9 @@ rm -f $T
 	'ZINWA_LIBHYBRIS := $(call my-dir)' \
 	'include $(ZINWA_LIBHYBRIS)/compat/ui/Android.mk' 'include $(ZINWA_LIBHYBRIS)/compat/hwc2/Android.mk' > $S/hybris/libhybris/Android.mk
 
+# 2c. hybris/mw holds the middleware sources build_packages.sh --mw clones (incl. a 2nd libhybris).
+# An empty Android.mk stops the Android build from descending into it (duplicate libhwc2_compat_layer).
+mkdir -p $S/hybris/mw && echo "# zinwa-sailfish: keep the Android build out of hybris/mw (see scripts/apply-local.sh)" > $S/hybris/mw/Android.mk
 # 3. Per-project patches: patches/<project path>/*.patch, applied with git am-style 3-way apply, skipped if present.
 for d in $(cd $P/patches && find . -name '*.patch' -printf '%h\n' | sort -u); do
 	for f in $P/patches/$d/*.patch; do
