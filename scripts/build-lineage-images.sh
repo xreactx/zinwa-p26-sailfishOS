@@ -48,7 +48,7 @@ for proj in $PROJECTS; do
 done
 
 export PATH=$HOME/bin:$PATH
-export OUT_DIR=$S/out-lineage
+export OUT_DIR=out-lineage   # must be relative: soong rejects an absolute OUT_DIR
 set +e   # envsetup.sh doesn't survive set -e
 source build/envsetup.sh
 breakfast P26 || exit 1
