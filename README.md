@@ -49,7 +49,8 @@ confirm against the device tree / hardware.
 
 ## Status
 
-Project started 2026-12-05. Nothing built yet.
+Project started 2026-12-05. First image built 2026-12-06 on hyve-core
+(`sfe-P26-5.1.0.11-zinwa.tar.bz2`, 538 MB, 769 packages). Not yet flashed.
 
 ## Kernel config
 
@@ -79,6 +80,18 @@ repo forall -j8 -c 'if [ -n "$(git lfs ls-files | head -1)" ]; then git lfs inst
 
 (external/rust/android-crates-io fails to pull: googlesource does not serve LFS. It's one test tarball and can be ignored.)
 About 110 GB. Then `hybris-patches/apply-patches.sh --mb` and `scripts/apply-local.sh`.
+
+## Packaging repos
+
+Cloned into the synced tree (not in the manifest):
+
+```
+git clone --recurse-submodules https://github.com/xreactx/droid-hal-xelex-P26 src/rpm
+git clone --recurse-submodules https://github.com/xreactx/droid-config-P26 src/hybris/droid-configs
+git clone https://github.com/xreactx/droid-hal-version-P26 src/hybris/droid-hal-version-P26
+```
+
+`scripts/apply-local.sh` patches `rpm/dhd` (C++17 for simg2img/img2simg), so clone these before running it.
 
 ## Local changes and build
 
