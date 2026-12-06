@@ -13,9 +13,12 @@ Sailfish needs:
 - our kernel (`boot`, `vendor_boot`, `dtbo` from this tree: the modules in
   `vendor_boot` must match the kernel);
 - verification disabled (`vbmeta`);
-- the Android partitions in `super` from the same hybris-23.2 build as the HAL
-  (`scripts/build-android-images.sh`), because libhybris loads Android's
-  libraries and HALs from them;
+- plain LineageOS 23.2 (same Android version as the hybris-23.2 base) in the
+  `super` partitions (`scripts/build-lineage-images.sh`, output in
+  `src/out-lineage/target/product/P26/`). Sailfish brings its own
+  hybris-patched bionic/init/servicemanager under
+  `/usr/libexec/droid-hybris/system`; everything else in /system and all of
+  /vendor (HALs) comes from these partitions;
 - the Sailfish rootfs in `userdata` at `/.stowaways/sailfishos` and
   `hybris-boot.img` in `boot`.
 
@@ -27,8 +30,8 @@ Sailfish needs:
   stock kernel and system on the active slot, so stock Android won't boot
   afterwards without it.
 - Images (in `src/out/target/product/P26/` unless noted): `boot.img`,
-  `vendor_boot.img`, `dtbo.img`, `hybris-boot.img`, the six super images
-  (`system.img`, `system_ext.img`, `product.img`, `vendor.img`,
+  `vendor_boot.img`, `dtbo.img`, `hybris-boot.img`; the six super images from
+  `src/out-lineage/target/product/P26/` (`system.img`, `system_ext.img`, `product.img`, `vendor.img`,
   `vendor_dlkm.img`, `odm_dlkm.img`), `flash/vbmeta-disabled.img` (made with
   `avbtool make_vbmeta_image --flags 3`), and the installer zip from
   `scripts/make-installer-zip.sh`.
